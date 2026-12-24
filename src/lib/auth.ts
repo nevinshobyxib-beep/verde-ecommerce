@@ -59,3 +59,10 @@ export const getCurrentUser = async () => {
     return null;
   }
 };
+
+export const getAdmin = async () => {
+  const adminEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase();
+  const user = await getCurrentUser();
+
+  return adminEmail && user?.email === adminEmail ? user : null;
+};
